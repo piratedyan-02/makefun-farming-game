@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harvest Hollow — a farming game</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #2e4a22; }
+  #game { position: fixed; inset: 0; display: block; touch-action: none; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .panel {
+    position: fixed; z-index: 2; color: #f3e9c8;
+    background: rgba(28, 44, 20, 0.88); border: 2px solid #d6c496; border-radius: 10px;
+    font-family: Georgia, 'Times New Roman', serif; padding: 10px 14px;
+  }
+  #hud-farm-panel { top: 12px; left: 12px; min-width: 240px; }
+  #hud-farm-panel h2, #hud-day-panel h2 { margin: 0 0 6px; font-size: 15px; letter-spacing: 1px; color: #ffe9a8; }
+  #hud-farm-panel .row, #hud-day-panel .row { display: flex; justify-content: space-between; gap: 18px; font-size: 14px; line-height: 1.55; }
+  #hud-farm-panel .row span:last-child, #hud-day-panel .row span:last-child { font-weight: bold; }
+  .goalbar-wrap { height: 8px; background: rgba(255,255,255,0.15); border-radius: 4px; margin-top: 6px; overflow: hidden; }
+  #hud-goalbar { height: 100%; width: 0%; background: #e3b505; }
+  .timebar-wrap { height: 8px; background: rgba(255,255,255,0.15); border-radius: 4px; margin-top: 6px; overflow: hidden; }
+  #hud-timebar { height: 100%; width: 0%; background: #ffd76a; }
+  #hud-day-panel { top: 12px; right: 12px; text-align: right; min-width: 180px; }
+  #hud-tools {
+    position: fixed; z-index: 2; bottom: 12px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center;
+    background: rgba(28, 44, 20, 0.88); border: 2px solid #d6c496; border-radius: 10px;
+    padding: 8px 10px; font-family: Georgia, serif; max-width: 96vw;
+  }
+  #hud-tools button {
+    font-family: Georgia, serif; font-size: 13px; color: #f3e9c8;
+    background: #3d5a2e; border: 1px solid #d6c496; border-radius: 7px;
+    padding: 6px 9px; cursor: pointer; white-space: nowrap;
+  }
+  #hud-tools button:hover { background: #4d6f3a; }
+  #hud-tools button.active { background: #e3b505; color: #2e2a10; font-weight: bold; }
+  #hud-tools button.action { background: #6b4423; }
+  #hud-hint {
+    position: fixed; z-index: 2; bottom: 64px; left: 50%; transform: translateX(-50%);
+    color: #f3e9c8; background: rgba(28, 44, 20, 0.8); border: 1px solid #d6c496;
+    border-radius: 8px; padding: 6px 14px; font-family: Georgia, serif; font-size: 13px;
+    white-space: nowrap; max-width: 96vw; overflow: hidden; text-overflow: ellipsis;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Harvest Hollow: till the land, sow seed, water crops, harvest and sell"></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+
+<div class="panel" id="hud-farm-panel" aria-label="Farm and inventory panel">
+  <h2>🌾 HARVEST HOLLOW</h2>
+  <div class="row"><span>Coins</span><span id="hud-coins">40 🪙</span></div>
+  <div class="row"><span>Goal</span><span id="hud-goal">0 / 300</span></div>
+  <div class="goalbar-wrap"><div id="hud-goalbar"></div></div>
+  <div class="row"><span>Seeds</span><span id="hud-seeds">Wheat 6 · Carrot 3 · Pumpkin 2</span></div>
+  <div class="row"><span>Harvest</span><span id="hud-harvest">Wheat 0 · Carrot 0 · Pumpkin 0</span></div>
+</div>
+
+<div class="panel" id="hud-day-panel" aria-label="Day and season panel">
+  <h2>☀️ THE VALLEY</h2>
+  <div class="row"><span>Day</span><span id="hud-day">Day 1</span></div>
+  <div class="row"><span>Season</span><span id="hud-season">Spring</span></div>
+  <div class="timebar-wrap"><div id="hud-timebar"></div></div>
+  <div class="row"><span>Crops picked</span><span id="hud-picked">0</span></div>
+</div>
+
+<div id="hud-hint">Click or press Enter to start farming</div>
+
+<div id="hud-tools" aria-label="Tools">
+  <button id="tool-hoe" type="button">Hoe</button>
+  <button id="tool-water" type="button">Watering can</button>
+  <button id="tool-wheat" type="button">Wheat seed ×6</button>
+  <button id="tool-carrot" type="button">Carrot seed ×3</button>
+  <button id="tool-pumpkin" type="button">Pumpkin seed ×2</button>
+  <button id="btn-buy" class="action" type="button">Buy 5 Wheat (10🪙)</button>
+  <button id="btn-sell" class="action" type="button">Sell harvest</button>
+  <button id="btn-sleep" class="action" type="button">Sleep 💤</button>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
